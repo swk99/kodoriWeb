@@ -1,0 +1,8 @@
+{
+  "home": ["images/kodori-hero.png"],
+  "timer": {
+    "focus": ["images/kodori-hero.png"],
+    "sleepy": ["images/kodori-hero.png"],
+    "sparkle": ["images/kodori-hero.png"]
+  }
+}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="코도리 스터디 타이머 — 공부 시간을 기록하는 웹 앱" />
+  <meta name="theme-color" id="meta-theme-color" content="#f4f1e8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="코도리" />
+  <title>코도리 스터디 타이머</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icons/kodori-favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <!-- Single mascot vector definition (optional ?svg=1 fallback); instanced via <use> -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="mascot-sprite-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="kodori-mascot-symbol" viewBox="0 0 200 220">
+        <ellipse cx="148" cy="118" rx="28" ry="34" fill="#7eb8a8" opacity="0.95" />
+        <ellipse cx="148" cy="108" rx="18" ry="12" fill="#9ed4c4" />
+        <ellipse cx="100" cy="125" rx="72" ry="68" fill="#8a9096" />
+        <ellipse cx="100" cy="132" rx="44" ry="40" fill="#ececec" />
+        <circle cx="58" cy="72" r="22" fill="#8a9096" />
+        <circle cx="142" cy="72" r="22" fill="#8a9096" />
+        <circle cx="58" cy="72" r="12" fill="#6f757a" />
+        <circle cx="142" cy="72" r="12" fill="#6f757a" />
+        <ellipse cx="100" cy="95" rx="58" ry="52" fill="#9aa0a6" />
+        <ellipse cx="82" cy="92" rx="8" ry="10" fill="#1a1a1a" />
+        <ellipse cx="118" cy="92" rx="8" ry="10" fill="#1a1a1a" />
+        <circle cx="84" cy="90" r="2.5" fill="#fff" />
+        <circle cx="120" cy="90" r="2.5" fill="#fff" />
+        <ellipse cx="100" cy="108" rx="7" ry="5" fill="#1a1a1a" />
+        <path d="M88 118 Q100 126 112 118" fill="none" stroke="#5c6268" stroke-width="2" stroke-linecap="round" />
+        <ellipse cx="72" cy="188" rx="20" ry="14" fill="#8a9096" />
+        <ellipse cx="128" cy="188" rx="20" ry="14" fill="#8a9096" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="app-shell" data-view="home">
+    <header class="top-bar">
+      <h1 class="brand">코도리</h1>
+      <div class="top-actions">
+        <button type="button" class="btn btn-ghost" id="btn-history" aria-label="기록 보기">기록</button>
+        <button type="button" class="btn btn-ghost theme-toggle" id="btn-theme" aria-label="테마 전환 (밝음/어둠)">테마</button>
+      </div>
+    </header>
+
+    <main id="main" class="main">
+      <!-- Home -->
+      <section id="view-home" class="view view-home" aria-labelledby="home-heading">
+        <h2 id="home-heading" class="visually-hidden">홈</h2>
+        <div class="mascot-wrap">
+          <img
+            id="kodori-hero-img"
+            class="mascot mascot-photo"
+            src="images/kodori-hero.png"
+            alt="코돌이"
+            width="200"
+            height="220"
+            decoding="async"
+            hidden
+          />
+          <div id="kodori-home-emoji-wrap" class="mascot-emoji" role="img" aria-label="코돌이">
+            <span id="kodori-home-emoji" aria-hidden="true">🐨</span>
+          </div>
+          <svg id="kodori-mascot-svg" class="mascot mascot-svg" viewBox="0 0 200 220" role="img" aria-label="코도리 캐릭터" hidden>
+            <use href="#kodori-mascot-symbol" width="200" height="220" />
+          </svg>
+        </div>
+        <p class="tagline">오늘도 천천히, 꾸준히.</p>
+        <button type="button" class="btn btn-primary btn-start" id="btn-start-open" aria-haspopup="dialog" aria-controls="subject-dialog">
+          「공부 시작!」
+        </button>
+      </section>
+
+      <!-- Timer -->
+      <section id="view-timer" class="view view-timer" hidden aria-labelledby="timer-heading">
+        <h2 id="timer-heading" class="visually-hidden">타이머</h2>
+        <div class="card timer-card">
+          <p class="timer-subject" id="timer-subject" aria-live="polite"></p>
+          <div class="mascot-wrap timer-mascot-wrap">
+            <img
+              id="kodori-timer-img"
+              class="mascot mascot-photo"
+              src="images/kodori-hero.png"
+              alt="코돌이"
+              width="200"
+              height="220"
+              decoding="async"
+              hidden
+            />
+            <div id="kodori-timer-emoji-wrap" class="mascot-emoji mascot-emoji-timer" role="img" aria-label="코돌이">
+              <span id="kodori-timer-emoji" aria-hidden="true">🐨</span>
+            </div>
+            <svg id="kodori-timer-svg" class="mascot mascot-svg" viewBox="0 0 200 220" role="img" aria-label="코도리 캐릭터" hidden>
+              <use href="#kodori-mascot-symbol" width="200" height="220" />
+            </svg>
+          </div>
+          <p class="timer-display" id="timer-display" aria-live="polite">00:00:00</p>
+          <div class="mood" id="timer-mood" role="status" aria-live="polite">
+            <span class="mood-emoji" id="mood-emoji" aria-hidden="true">😌</span>
+            <span class="mood-label" id="mood-label">편안한 시작</span>
+          </div>
+          <button type="button" class="btn btn-danger btn-stop" id="btn-stop" aria-label="공부 종료하고 기록 저장">
+            STOP
+          </button>
+        </div>
+      </section>
+
+      <!-- History -->
+      <section id="view-history" class="view view-history" hidden aria-labelledby="history-heading">
+        <h2 id="history-heading">기록</h2>
+        <button type="button" class="btn btn-ghost back-home" id="btn-history-back" aria-label="홈으로">← 홈</button>
+        <div id="history-content" class="history-content"></div>
+        <p class="history-empty" id="history-empty" hidden>아직 저장된 세션이 없어요. 공부를 시작해 보세요!</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Subject modal -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden></div>
+  <div
+    class="modal"
+    id="subject-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="modal-card">
+      <h2 id="modal-title">「무슨 공부 할거야?」</h2>
+      <label class="field-label" for="subject-input">과목 또는 내용</label>
+      <input
+        type="text"
+        id="subject-input"
+        class="subject-input"
+        autocomplete="off"
+        maxlength="120"
+        placeholder="예: 수학, 영단어, 프로젝트…"
+        aria-describedby="modal-hint"
+      />
+      <p id="modal-hint" class="hint">시작하면 타이머가 바로 돌아가요.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="btn-modal-cancel">취소</button>
+        <button type="button" class="btn btn-primary" id="btn-modal-start">시작</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="kodori-gallery.config.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

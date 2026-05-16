@@ -1,0 +1,20 @@
+{
+  "name": "코도리 스터디 타이머",
+  "short_name": "코도리",
+  "description": "공부 시간을 기록하는 간단한 스터디 타이머",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f1e8",
+  "theme_color": "#f4f1e8",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "icons/kodori-favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
